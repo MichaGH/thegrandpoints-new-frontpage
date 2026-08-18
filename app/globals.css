@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme {
+  /* Písmo — jediné písmo je Poppins */
+  --font-poppins: var(--font-poppins);
+
+
+  /* Základná farba textu je #F2F2F2 (nie čistá biela) — používaj s /opacity: text-fg/55 atď. */
+  --color-fg: #f2f2f2;
+
+  /* Akcent — jedna premenná pre celý web */
+  --color-primary: #00d3f2;
+
+  /* Povrchy */
+  --color-bg: #000000;
+  --color-bg-elevated: #050505;
+}
+
+:root {
+  color-scheme: dark;
+  /* Duplikát accentu ako holá premenná pre inline styly / SVG (var(--primary)) */
+  --primary: #00d3f2;
+}
+
+html {
+  background: #000;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: #000;
+  color: #f2f2f2;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  font-family:  var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Skrytie scrollbaru (rail s drag-to-scroll) */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Vlastný scrollbar stránky */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: black;
+}
+::-webkit-scrollbar-thumb {
+  border: 2px solid black;
+  border-radius: 10px;
+  background-color: #ffffff33;
+}
+* {
+  scrollbar-color: #ffffff33 black;
+  scrollbar-width: thin;
+}
+
+/* --------------------------------------------------------------------------
+   Placeholder animácie (CSS) — držia statický design "živý" kým ich neskôr
+   nahradia GSAP scroll animácie. Nie sú to finálne animácie sekcií.
+   -------------------------------------------------------------------------- */
+
+@keyframes tgp-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes tgp-pulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+@keyframes tgp-rise {
+  0%, 12% { opacity: 0; transform: translateY(18px); }
+  30%, 88% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(18px); }
+}
+
+@keyframes tgp-cursor {
+  0% { transform: translate(72%, 24%); opacity: 0; }
+  12% { transform: translate(72%, 24%); opacity: 1; }
+  46% { transform: translate(14%, 260%); opacity: 1; }
+  58% { transform: translate(14%, 260%) scale(0.8); opacity: 1; }
+  64% { transform: translate(14%, 260%) scale(1); opacity: 1; }
+  92% { transform: translate(300%, 420%); opacity: 1; }
+  100% { transform: translate(300%, 420%); opacity: 0; }
+}
+
+@keyframes tgp-rotate {
+  to { transform: rotate(360deg); }
+}
+
+/* Speed test — ľavá (naša) polovica */
+@keyframes tgp-load-ours {
+  0%, 4% { filter: grayscale(1) brightness(0.42) blur(8px); }
+  9%, 92% { filter: none; }
+  97%, 100% { filter: grayscale(1) brightness(0.42) blur(8px); }
+}
+@keyframes tgp-veil-ours {
+  0%, 4% { opacity: 1; }
+  9%, 92% { opacity: 0; }
+  97%, 100% { opacity: 1; }
+}
+@keyframes tgp-ui-ours {
+  0%, 5% { opacity: 0; transform: translateY(12px); }
+  11%, 92% { opacity: 1; transform: translateY(0); }
+  97%, 100% { opacity: 0; transform: translateY(12px); }
+}
+@keyframes tgp-bar-ours {
+  0% { width: 0; }
+  5%, 92% { width: 100%; }
+  97%, 100% { width: 0; }
+}
+
+/* Speed test — pravá (konkurencia) polovica */
+@keyframes tgp-load-theirs {
+  0%, 62% { filter: grayscale(1) brightness(0.42) blur(8px); }
+  68%, 92% { filter: none; }
+  97%, 100% { filter: grayscale(1) brightness(0.42) blur(8px); }
+}
+@keyframes tgp-veil-theirs {
+  0%, 62% { opacity: 1; }
+  68%, 92% { opacity: 0; }
+  97%, 100% { opacity: 1; }
+}
+@keyframes tgp-ui-theirs {
+  0%, 63% { opacity: 0; transform: translateY(12px); }
+  69%, 92% { opacity: 1; transform: translateY(0); }
+  97%, 100% { opacity: 0; transform: translateY(12px); }
+}
+@keyframes tgp-bar-theirs {
+  0% { width: 0; }
+  60%, 92% { width: 100%; }
+  97%, 100% { width: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

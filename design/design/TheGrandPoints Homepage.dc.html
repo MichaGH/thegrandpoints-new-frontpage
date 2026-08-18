@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  html { background: #000; }
+  *, *::before, *::after { box-sizing: border-box; }
+  #tgp-rail::-webkit-scrollbar { display: none; }
+  body { margin: 0; background: #000; color: #F2F2F2; font-family: Poppins, sans-serif; font-weight: 300; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: #F2F2F2; text-decoration: none; }
+  a:hover { color: var(--accent, #00d3f2); }
+  @keyframes tgp-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes tgp-fast { 0% { width: 0; } 14% { width: 100%; } 100% { width: 100%; } }
+  @keyframes tgp-slow { 0% { width: 0; } 88% { width: 100%; } 100% { width: 100%; } }
+  @keyframes tgp-pulse { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+  @keyframes tgp-rise { 0%, 12% { opacity: 0; transform: translateY(18px); } 30%, 88% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(18px); } }
+  @keyframes tgp-cursor {
+    0% { transform: translate(72%, 24%); opacity: 0; }
+    12% { transform: translate(72%, 24%); opacity: 1; }
+    46% { transform: translate(14%, 260%); opacity: 1; }
+    58% { transform: translate(14%, 260%) scale(0.8); opacity: 1; }
+    64% { transform: translate(14%, 260%) scale(1); opacity: 1; }
+    92% { transform: translate(300%, 420%); opacity: 1; }
+    100% { transform: translate(300%, 420%); opacity: 0; }
+  }
+  @keyframes tgp-rotate { to { transform: rotate(360deg); } }
+  @keyframes tgp-load-ours { 0%, 4% { filter: grayscale(1) brightness(0.42) blur(8px); } 9%, 92% { filter: none; } 97%, 100% { filter: grayscale(1) brightness(0.42) blur(8px); } }
+  @keyframes tgp-load-theirs { 0%, 62% { filter: grayscale(1) brightness(0.42) blur(8px); } 68%, 92% { filter: none; } 97%, 100% { filter: grayscale(1) brightness(0.42) blur(8px); } }
+  @keyframes tgp-veil-ours { 0%, 4% { opacity: 1; } 9%, 92% { opacity: 0; } 97%, 100% { opacity: 1; } }
+  @keyframes tgp-veil-theirs { 0%, 62% { opacity: 1; } 68%, 92% { opacity: 0; } 97%, 100% { opacity: 1; } }
+  @keyframes tgp-ui-ours { 0%, 5% { opacity: 0; transform: translateY(12px); } 11%, 92% { opacity: 1; transform: translateY(0); } 97%, 100% { opacity: 0; transform: translateY(12px); } }
+  @keyframes tgp-ui-theirs { 0%, 63% { opacity: 0; transform: translateY(12px); } 69%, 92% { opacity: 1; transform: translateY(0); } 97%, 100% { opacity: 0; transform: translateY(12px); } }
+  @keyframes tgp-bar-ours { 0% { width: 0; } 5%, 92% { width: 100%; } 97%, 100% { width: 0; } }
+  @keyframes tgp-bar-theirs { 0% { width: 0; } 60%, 92% { width: 100%; } 97%, 100% { width: 0; } }
+  @keyframes tgp-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+</style>
+</helmet>
+
+<div style="position: relative; background: #000; width: 100%; overflow: hidden;">
+
+  <header style="position: fixed; top: 0; left: 0; right: 0; z-index: 60; display: flex; align-items: center; justify-content: space-between; padding: 30px 56px; background: linear-gradient(180deg, rgba(0,0,0,0.7), rgba(0,0,0,0));">
+    <span style="font-size: 14px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;">TheGrandPoints</span>
+    <nav style="display: flex; align-items: center; gap: 44px; font-size: 14px; font-weight: 300; color: rgba(242,242,242,0.7);">
+      <a href="#webstranky">Webstránky</a>
+      <a href="#sluzby">Ďalšie služby</a>
+      <a href="#proces">Proces</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a href="#navrh" style="padding: 13px 26px; border-radius: 100px; background: rgba(242,242,242,0.06); border: 1px solid rgba(242,242,242,0.14); font-size: 13px; font-weight: 400;" style-hover="background: #F2F2F2; color: #000; border-color: #F2F2F2;">Návrh zadarmo</a>
+  </header>
+
+  <section data-screen-label="01 Hero" style="position: relative; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 150px 56px 120px; overflow: hidden;">
+    <div style="position: absolute; inset: 0; background-image: url('uploads/terrain.webp'); background-size: cover; background-position: center 65%; opacity: 0.45;"></div>
+    <div style="position: absolute; inset: 0; background: radial-gradient(110% 80% at 50% 42%, rgba(0,0,0,0.15), rgba(0,0,0,0.85) 58%, #000 100%);"></div>
+    <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 240px; background: linear-gradient(180deg, rgba(0,0,0,0), #000 90%);"></div>
+
+    <div style="position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center;">
+      <span style="font-size: 11px; font-weight: 400; letter-spacing: 0.26em; text-transform: uppercase; color: rgba(242,242,242,0.5); margin-bottom: 34px;">Digitálna agentúra · Bratislava</span>
+      <h1 style="margin: 0; max-width: 15ch; font-size: clamp(48px, 7.4vw, 116px); font-weight: 300; line-height: 1.0; letter-spacing: -0.045em;">Pozdvihnite svoje podnikanie</h1>
+      <p style="margin: 34px 0 0; max-width: 44ch; font-size: 17px; font-weight: 300; line-height: 1.6; color: rgba(242,242,242,0.6);">Weby, e-shopy a systémy, ktoré nielen dobre vyzerajú — predávajú.</p>
+      <div style="display: flex; align-items: center; gap: 18px; margin-top: 46px;">
+        <a href="#navrh" style="padding: 17px 34px; border-radius: 100px; background: #F2F2F2; color: #000; font-size: 14px; font-weight: 500;" style-hover="background: var(--accent, #00d3f2);">Návrh zadarmo do 48 hodín</a>
+        <a href="tel:+421000000000" style="padding: 17px 30px; border-radius: 100px; border: 1px solid rgba(242,242,242,0.18); font-size: 14px; font-weight: 300; color: rgba(242,242,242,0.85);" style-hover="border-color: #F2F2F2;">+421 000 000 000</a>
+      </div>
+      <span style="margin-top: 22px; font-size: 13px; color: rgba(242,242,242,0.42);">Uvidíte hotový návrh svojho webu ešte pred tým, než niečo zaplatíte.</span>
+    </div>
+
+    <div style="position: absolute; bottom: 42px; left: 0; right: 0; display: flex; justify-content: center; z-index: 2;">
+      <span style="width: 1px; height: 54px; background: linear-gradient(180deg, rgba(242,242,242,0.45), rgba(242,242,242,0)); animation: tgp-pulse 2.8s ease-in-out infinite;"></span>
+    </div>
+  </section>
+
+  <section data-screen-label="02 Klienti" style="position: relative; padding: 40px 0; border-top: 1px solid rgba(242,242,242,0.07); border-bottom: 1px solid rgba(242,242,242,0.07); overflow: hidden;">
+    <div style="display: flex; width: max-content; animation: tgp-marquee 46s linear infinite; mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);">
+      <div style="display: flex; align-items: center; gap: 92px; padding-right: 92px; font-size: 19px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(242,242,242,0.3);">
+        <span>Klient 01</span><span>Klient 02</span><span>Klient 03</span><span>Klient 04</span><span>Klient 05</span><span>Klient 06</span><span>Klient 07</span><span>Klient 08</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 92px; padding-right: 92px; font-size: 19px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(242,242,242,0.3);">
+        <span>Klient 01</span><span>Klient 02</span><span>Klient 03</span><span>Klient 04</span><span>Klient 05</span><span>Klient 06</span><span>Klient 07</span><span>Klient 08</span>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="03 Statement" style="position: relative; padding: 170px 56px 140px; text-align: center; overflow: hidden;">
+    <div style="position: absolute; top: 0; left: 0; right: 0; height: 560px; background-image: url('uploads/stones_noir.png'); background-size: cover; background-position: center top; opacity: 0.4; mask-image: linear-gradient(180deg, #000 5%, transparent 92%); -webkit-mask-image: linear-gradient(180deg, #000 5%, transparent 92%);"></div>
+    <div style="position: relative; z-index: 2; max-width: 1180px; margin: 0 auto;">
+      <h2 style="margin: 0 auto; max-width: 24ch; font-size: clamp(32px, 4.4vw, 68px); font-weight: 300; line-height: 1.14; letter-spacing: -0.035em;">Prečo sa uspokojiť s dobrým, keď môžete mať <span style="color: var(--accent, #00d3f2);">najlepšie</span>?</h2>
+      <p style="margin: 32px auto 0; max-width: 46ch; font-size: 17px; line-height: 1.65; color: rgba(242,242,242,0.55);">Žiadne šablóny. Každý projekt kreslíme a programujeme od nuly.</p>
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 110px; padding-top: 46px; border-top: 1px solid rgba(242,242,242,0.1);">
+        <div><div style="font-size: clamp(34px, 3.4vw, 54px); font-weight: 200; letter-spacing: -0.04em; line-height: 1;">8</div><span style="display: block; margin-top: 14px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(242,242,242,0.42);">Rokov skúseností</span></div>
+        <div><div style="font-size: clamp(34px, 3.4vw, 54px); font-weight: 200; letter-spacing: -0.04em; line-height: 1;">140+</div><span style="display: block; margin-top: 14px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(242,242,242,0.42);">Projektov</span></div>
+        <div><div style="font-size: clamp(34px, 3.4vw, 54px); font-weight: 200; letter-spacing: -0.04em; line-height: 1;">98</div><span style="display: block; margin-top: 14px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(242,242,242,0.42);">Priemerné PageSpeed</span></div>
+        <div><div style="font-size: clamp(34px, 3.4vw, 54px); font-weight: 200; letter-spacing: -0.04em; line-height: 1;">24 h</div><span style="display: block; margin-top: 14px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(242,242,242,0.42);">Odpoveď na dopyt</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="04 Webstránky" id="webstranky" style="position: relative; padding: 30px 56px 120px;">
+    <div style="max-width: 1440px; margin: 0 auto;">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: end; margin-bottom: 60px;">
+        <div>
+          <span style="font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent, #00d3f2);">Tvorba webstránok</span>
+          <h2 style="margin: 26px 0 0; max-width: 20ch; font-size: clamp(30px, 4vw, 62px); font-weight: 300; line-height: 1.06; letter-spacing: -0.04em;">Web, aký má vaša konkurencia zatiaľ len v plánoch</h2>
+        </div>
+        <div>
+          <p style="margin: 0 0 26px; max-width: 48ch; font-size: 17px; line-height: 1.7; color: rgba(242,242,242,0.58);">Konkurencia stavia na zastaraných technológiách a šablónach, ktoré si kúpilo aj tristo ďalších firiem. My kreslíme každý web od nuly a programujeme v Next.js — v technológii, na ktorej beží Nike, Netflix aj Notion. Rovnaká liga, slovenská cena.</p>
+          <a href="/sk/tvorba-webstranok" style="display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 400; padding-bottom: 8px; border-bottom: 1px solid var(--accent, #00d3f2);">Viac o tvorbe webstránok →</a>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+
+        <a href="/sk/tvorba-webstranok" style="position: relative; display: flex; flex-direction: column; min-height: 620px; padding: 42px 38px 0; border-radius: 30px; background: linear-gradient(180deg, #15151A 0%, #08080A 58%); border: 1px solid rgba(242,242,242,0.08); overflow: hidden; transition: transform 0.6s cubic-bezier(0.2,0.7,0.2,1), border-color 0.6s;" style-hover="transform: translateY(-8px); border-color: rgba(242,242,242,0.2);">
+          <h3 style="position: relative; margin: 0; font-size: clamp(26px, 2.4vw, 38px); font-weight: 400; letter-spacing: -0.035em; line-height: 1.05;">Firemný web</h3>
+          <p style="position: relative; margin: 18px 0 0; max-width: 26ch; font-size: 17px; line-height: 1.5; color: rgba(242,242,242,0.55);">Vaša firma, konečne dobre vysvetlená.</p>
+          <span style="position: relative; margin-top: 26px; display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 100px; border: 1px solid rgba(242,242,242,0.16); font-size: 13px; width: fit-content;" style-hover="border-color: #F2F2F2;">Viac →</span>
+          <div style="position: relative; margin: auto -38px 0; padding-top: 44px; display: flex; justify-content: center;">
+            <div style="width: 84%; border-radius: 13px 13px 0 0; border: 1px solid rgba(242,242,242,0.12); border-bottom: none; background: #0B0B0D; overflow: hidden; box-shadow: 0 -26px 70px rgba(0,0,0,0.7);">
+              <div style="display: flex; align-items: center; gap: 6px; padding: 11px 14px; border-bottom: 1px solid rgba(242,242,242,0.07);">
+                <em style="width: 6px; height: 6px; border-radius: 50%; background: rgba(242,242,242,0.15);"></em>
+                <em style="width: 6px; height: 6px; border-radius: 50%; background: rgba(242,242,242,0.15);"></em>
+                <em style="width: 6px; height: 6px; border-radius: 50%; background: rgba(242,242,242,0.15);"></em>
+                <span style="flex: 1; height: 15px; margin-left: 10px; border-radius: 100px; background: rgba(242,242,242,0.05);"></span>
+              </div>
+              <div style="position: relative; height: 210px; padding: 22px 24px; display: flex; flex-direction: column; overflow: hidden;">
+                <div style="position: absolute; inset: 0; background-image: url('uploads/moss.webp'); background-size: cover; background-position: center; opacity: 0.2;"></div>
+                <div style="position: relative; display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px;">
+                  <span style="width: 54px; height: 7px; border-radius: 3px; background: rgba(242,242,242,0.5);"></span>
+                  <span style="display: flex; gap: 10px;"><span style="width: 26px; height: 5px; border-radius: 3px; background: rgba(242,242,242,0.2);"></span><span style="width: 26px; height: 5px; border-radius: 3px; background: rgba(242,242,242,0.2);"></span><span style="width: 26px; height: 5px; border-radius: 3px; background: rgba(242,242,242,0.2);"></span></span>
+                </div>
+                <div style="position: relative; display: flex; flex-direction: column; gap: 8px;">
+                  <span style="width: 72%; height: 15px; border-radius: 3px; background: rgba(242,242,242,0.42);"></span>
+                  <span style="width: 48%; height: 15px; border-radius: 3px; background: rgba(242,242,242,0.24);"></span>
+                  <span style="width: 92px; height: 24px; border-radius: 100px; background: var(--accent, #00d3f2); opacity: 0.85; margin-top: 10px;"></span>
+                </div>
+                <div style="position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 26px;">
+                  <span style="height: 52px; border-radius: 5px; background: rgba(242,242,242,0.06); border: 1px solid rgba(242,242,242,0.07);"></span>
+                  <span style="height: 52px; border-radius: 5px; background: rgba(242,242,242,0.06); border: 1px solid rgba(242,242,242,0.07);"></span>
+                  <span style="height: 52px; border-radius: 5px; background: rgba(242,242,242,0.06); border: 1px solid rgba(242,242,242,0.07);"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <a href="/sk/eshopy" style="position: relative; display: flex; flex-direction: column; min-height: 620px; padding: 42px 38px 0; border-radius: 30px; background: linear-gradient(180deg, #15151A 0%, #08080A 58%); border: 1px solid rgba(242,242,242,0.08); overflow: hidden; transition: transform 0.6s cubic-bezier(0.2,0.7,0.2,1), border-color 0.6s;" style-hover="transform: translateY(-8px); border-color: rgba(242,242,242,0.2);">
+          <h3 style="position: relative; margin: 0; font-size: clamp(26px, 2.4vw, 38px); font-weight: 400; letter-spacing: -0.035em; line-height: 1.05;">E-shop</h3>
+          <p style="position: relative; margin: 18px 0 0; max-width: 26ch; font-size: 17px; line-height: 1.5; color: rgba(242,242,242,0.55);">Od výberu po zaplatenie za tri kliky.</p>
+          <span style="position: relative; margin-top: 26px; display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 100px; border: 1px solid rgba(242,242,242,0.16); font-size: 13px; width: fit-content;" style-hover="border-color: #F2F2F2;">Viac →</span>
+          <div style="position: relative; margin: auto -38px 0; padding-top: 44px; display: flex; justify-content: center;">
+            <div style="width: 84%; border-radius: 13px 13px 0 0; border: 1px solid rgba(242,242,242,0.12); border-bottom: none; background: #0B0B0D; overflow: hidden; box-shadow: 0 -26px 70px rgba(0,0,0,0.7);">
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: 13px 16px; border-bottom: 1px solid rgba(242,242,242,0.07);">
+                <span style="width: 42px; height: 7px; border-radius: 3px; background: rgba(242,242,242,0.45);"></span>
+                <span style="display: flex; align-items: center; gap: 9px;">
+                  <span style="width: 30px; height: 5px; border-radius: 3px; background: rgba(242,242,242,0.18);"></span>
+                  <span style="position: relative; width: 20px; height: 20px; border-radius: 6px; background: rgba(242,242,242,0.08);"><em style="position: absolute; top: -3px; right: -3px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent, #00d3f2);"></em></span>
+                </span>
+              </div>
+              <div style="height: 210px; padding: 18px 16px; display: flex; flex-direction: column; gap: 18px;">
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+                  <span style="display: flex; flex-direction: column; gap: 7px;">
+                    <span style="height: 74px; border-radius: 7px; background-image: url('uploads/moss.webp'); background-size: cover; background-position: center; border: 1px solid rgba(242,242,242,0.08); filter: saturate(0.45);"></span>
+                    <span style="width: 66%; height: 6px; border-radius: 3px; background: rgba(242,242,242,0.28);"></span>
+                    <span style="width: 34%; height: 6px; border-radius: 3px; background: rgba(242,242,242,0.5);"></span>
+                  </span>
+                  <span style="display: flex; flex-direction: column; gap: 7px;">
+                    <span style="height: 74px; border-radius: 7px; background-image: url('uploads/terrain.webp'); background-size: cover; background-position: center; border: 1px solid rgba(242,242,242,0.08); filter: saturate(0.45);"></span>
+                    <span style="width: 66%; height: 6px; border-radius: 3px; background: rgba(242,242,242,0.28);"></span>
+                    <span style="width: 34%; height: 6px; border-radius: 3px; background: rgba(242,242,242,0.5);"></span>
+                  </span>
+                  <span style="display: flex; flex-direction: column; gap: 7px;">
+                    <span style="height: 74px; border-radius: 7px; background-image: url('uploads/stones_noir.png'); background-size: cover; background-position: center; border: 1px solid rgba(242,242,242,0.08); filter: saturate(0.45);"></span>
+                    <span style="width: 66%; height: 6px; border-radius: 3px; background: rgba(242,242,242,0.28);"></span>
+                    <span style="width: 34%; height: 6px; border-radius: 3px; background: rgba(242,242,242,0.5);"></span>
+                  </span>
+                </div>
+                <span style="display: block; height: 30px; border-radius: 100px; background: var(--accent, #00d3f2); opacity: 0.9;"></span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <a href="/sk/webove-systemy" style="position: relative; display: flex; flex-direction: column; min-height: 620px; padding: 42px 38px 0; border-radius: 30px; background: linear-gradient(180deg, #15151A 0%, #08080A 58%); border: 1px solid rgba(242,242,242,0.08); overflow: hidden; transition: transform 0.6s cubic-bezier(0.2,0.7,0.2,1), border-color 0.6s;" style-hover="transform: translateY(-8px); border-color: rgba(242,242,242,0.2);">
+          <h3 style="position: relative; margin: 0; font-size: clamp(26px, 2.4vw, 38px); font-weight: 400; letter-spacing: -0.035em; line-height: 1.05;">Systém na mieru</h3>
+          <p style="position: relative; margin: 18px 0 0; max-width: 26ch; font-size: 17px; line-height: 1.5; color: rgba(242,242,242,0.55);">Nástroj, aký si nikde nekúpite.</p>
+          <span style="position: relative; margin-top: 26px; display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 100px; border: 1px solid rgba(242,242,242,0.16); font-size: 13px; width: fit-content;" style-hover="border-color: #F2F2F2;">Viac →</span>
+          <div style="position: relative; margin: auto -38px 0; padding-top: 44px; display: flex; justify-content: center;">
+            <div style="width: 84%; border-radius: 13px 13px 0 0; border: 1px solid rgba(242,242,242,0.12); border-bottom: none; background: #0B0B0D; overflow: hidden; box-shadow: 0 -26px 70px rgba(0,0,0,0.7); display: grid; grid-template-columns: 54px 1fr;">
+              <div style="border-right: 1px solid rgba(242,242,242,0.07); padding: 15px 0; display: flex; flex-direction: column; align-items: center; gap: 13px;">
+                <em style="width: 16px; height: 16px; border-radius: 5px; background: var(--accent, #00d3f2); opacity: 0.85;"></em>
+                <em style="width: 16px; height: 16px; border-radius: 5px; background: rgba(242,242,242,0.1);"></em>
+                <em style="width: 16px; height: 16px; border-radius: 5px; background: rgba(242,242,242,0.1);"></em>
+                <em style="width: 16px; height: 16px; border-radius: 5px; background: rgba(242,242,242,0.1);"></em>
+              </div>
+              <div style="height: 244px; padding: 16px 18px; display: flex; flex-direction: column; gap: 16px;">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                  <span style="width: 58px; height: 7px; border-radius: 3px; background: rgba(242,242,242,0.45);"></span>
+                  <span style="width: 46px; height: 18px; border-radius: 100px; background: rgba(242,242,242,0.08);"></span>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                  <span style="flex: 1; height: 44px; border-radius: 6px; background: rgba(0,211,242,0.07); border: 1px solid rgba(0,211,242,0.16);"></span>
+                  <span style="flex: 1; height: 44px; border-radius: 6px; background: rgba(242,242,242,0.05); border: 1px solid rgba(242,242,242,0.07);"></span>
+                  <span style="flex: 1; height: 44px; border-radius: 6px; background: rgba(242,242,242,0.05); border: 1px solid rgba(242,242,242,0.07);"></span>
+                </div>
+                <div style="display: flex; flex-direction: column;">
+                  <span style="display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid rgba(242,242,242,0.06);">
+                    <em style="width: 6px; height: 6px; border-radius: 50%; background: var(--accent, #00d3f2);"></em>
+                    <span style="width: 62px; height: 6px; border-radius: 3px; background: rgba(242,242,242,0.3);"></span>
+                    <em style="flex: 1;"></em>
+                    <span style="width: 30px; height: 6px; border-radius: 3px; background: rgba(242,242,242,0.16);"></span>
+                  </span>
+                  <span style="display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid rgba(242,242,242,0.06);">
+                    <em style="width: 6px; height: 6px; border-radius: 50%; background: rgba(242,242,242,0.25);"></em>
+                    <span style="width: 46px; height: 6px; border-radius: 3px; background: rgba(242,242,242,0.3);"></span>
+                    <em style="flex: 1;"></em>
+                    <span style="width: 30px; height: 6px; border-radius: 3px; background: rgba(242,242,242,0.16);"></span>
+                  </span>
+                  <span style="display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid rgba(242,242,242,0.06);">
+                    <em style="width: 6px; height: 6px; border-radius: 50%; background: rgba(242,242,242,0.25);"></em>
+                    <span style="width: 72px; height: 6px; border-radius: 3px; background: rgba(242,242,242,0.3);"></span>
+                    <em style="flex: 1;"></em>
+                    <span style="width: 30px; height: 6px; border-radius: 3px; background: rgba(242,242,242,0.16);"></span>
+                  </span>
+                  <span style="display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid rgba(242,242,242,0.06);">
+                    <em style="width: 6px; height: 6px; border-radius: 50%; background: rgba(242,242,242,0.25);"></em>
+                    <span style="width: 52px; height: 6px; border-radius: 3px; background: rgba(242,242,242,0.3);"></span>
+                    <em style="flex: 1;"></em>
+                    <span style="width: 30px; height: 6px; border-radius: 3px; background: rgba(242,242,242,0.16);"></span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div style="margin-top: 110px;">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 40px; margin-bottom: 40px;">
+          <h3 style="margin: 0; font-size: clamp(24px, 2.4vw, 40px); font-weight: 300; letter-spacing: -0.035em;">A vieme do neho zapojiť čokoľvek</h3>
+          <span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(242,242,242,0.32); white-space: nowrap;">Potiahnite →</span>
+        </div>
+        <div id="tgp-rail" style="display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; padding: 2px 56px 4px 0; margin-right: -56px; mask-image: linear-gradient(90deg, #000 88%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent);">
+          <div style="flex: 0 0 230px; height: 230px; padding: 30px 28px; border-radius: 24px; border: 1px solid rgba(242,242,242,0.09); background: linear-gradient(180deg, #131316, #0A0A0B); display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.4s, transform 0.5s cubic-bezier(0.2,0.7,0.2,1);" style-hover="border-color: rgba(242,242,242,0.24); transform: translateY(-5px);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="rgba(242,242,242,0.8)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="width: 26px; height: 26px;"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+            <span style="font-size: 19px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.25; color: rgba(242,242,242,0.92);">Rezervačný systém</span>
+          </div>
+          <div style="flex: 0 0 230px; height: 230px; padding: 30px 28px; border-radius: 24px; border: 1px solid rgba(242,242,242,0.09); background: linear-gradient(180deg, #131316, #0A0A0B); display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.4s, transform 0.5s cubic-bezier(0.2,0.7,0.2,1);" style-hover="border-color: rgba(242,242,242,0.24); transform: translateY(-5px);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="rgba(242,242,242,0.8)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="width: 26px; height: 26px;"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M2 10h20M6 14h4"></path></svg>
+            <span style="font-size: 19px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.25; color: rgba(242,242,242,0.92);">Online platby</span>
+          </div>
+          <div style="flex: 0 0 230px; height: 230px; padding: 30px 28px; border-radius: 24px; border: 1px solid rgba(242,242,242,0.09); background: linear-gradient(180deg, #131316, #0A0A0B); display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.4s, transform 0.5s cubic-bezier(0.2,0.7,0.2,1);" style-hover="border-color: rgba(242,242,242,0.24); transform: translateY(-5px);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="rgba(242,242,242,0.8)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="width: 26px; height: 26px;"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>
+            <span style="font-size: 19px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.25; color: rgba(242,242,242,0.92);">Cenníky a katalógy</span>
+          </div>
+          <div style="flex: 0 0 230px; height: 230px; padding: 30px 28px; border-radius: 24px; border: 1px solid rgba(242,242,242,0.09); background: linear-gradient(180deg, #131316, #0A0A0B); display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.4s, transform 0.5s cubic-bezier(0.2,0.7,0.2,1);" style-hover="border-color: rgba(242,242,242,0.24); transform: translateY(-5px);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="rgba(242,242,242,0.8)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="width: 26px; height: 26px;"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"></path><path d="M9 8h6M9 12h6"></path></svg>
+            <span style="font-size: 19px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.25; color: rgba(242,242,242,0.92);">Fakturácia</span>
+          </div>
+          <div style="flex: 0 0 230px; height: 230px; padding: 30px 28px; border-radius: 24px; border: 1px solid rgba(242,242,242,0.09); background: linear-gradient(180deg, #131316, #0A0A0B); display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.4s, transform 0.5s cubic-bezier(0.2,0.7,0.2,1);" style-hover="border-color: rgba(242,242,242,0.24); transform: translateY(-5px);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="rgba(242,242,242,0.8)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="width: 26px; height: 26px;"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"></path><path d="M16 5.5a3 3 0 010 5.8M18 20c0-2.4-1-4.5-2.5-5.6"></path></svg>
+            <span style="font-size: 19px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.25; color: rgba(242,242,242,0.92);">CRM a klientská zóna</span>
+          </div>
+          <div style="flex: 0 0 230px; height: 230px; padding: 30px 28px; border-radius: 24px; border: 1px solid rgba(242,242,242,0.09); background: linear-gradient(180deg, #131316, #0A0A0B); display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.4s, transform 0.5s cubic-bezier(0.2,0.7,0.2,1);" style-hover="border-color: rgba(242,242,242,0.24); transform: translateY(-5px);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="rgba(242,242,242,0.8)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="width: 26px; height: 26px;"><path d="M9 7V4M15 7V4M8 7h8v5a4 4 0 01-8 0V7zM12 16v4"></path></svg>
+            <span style="font-size: 19px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.25; color: rgba(242,242,242,0.92);">Individuálne integrácie</span>
+          </div>
+          <div style="flex: 0 0 230px; height: 230px; padding: 30px 28px; border-radius: 24px; border: 1px solid rgba(242,242,242,0.09); background: linear-gradient(180deg, #131316, #0A0A0B); display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.4s, transform 0.5s cubic-bezier(0.2,0.7,0.2,1);" style-hover="border-color: rgba(242,242,242,0.24); transform: translateY(-5px);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="rgba(242,242,242,0.8)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="width: 26px; height: 26px;"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>
+            <span style="font-size: 19px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.25; color: rgba(242,242,242,0.92);">Analytika</span>
+          </div>
+          <div style="flex: 0 0 230px; height: 230px; padding: 30px 28px; border-radius: 24px; border: 1px solid rgba(242,242,242,0.09); background: linear-gradient(180deg, #131316, #0A0A0B); display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.4s, transform 0.5s cubic-bezier(0.2,0.7,0.2,1);" style-hover="border-color: rgba(242,242,242,0.24); transform: translateY(-5px);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="rgba(242,242,242,0.8)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="width: 26px; height: 26px;"><path d="M4 5h16v11H9l-5 4V5z"></path><path d="M9 10h.01M13 10h.01"></path></svg>
+            <span style="font-size: 19px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.25; color: rgba(242,242,242,0.92);">AI chatbot</span>
+          </div>
+          <div style="flex: 0 0 230px; height: 230px; padding: 30px 28px; border-radius: 24px; border: 1px solid rgba(242,242,242,0.09); background: linear-gradient(180deg, #131316, #0A0A0B); display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.4s, transform 0.5s cubic-bezier(0.2,0.7,0.2,1);" style-hover="border-color: rgba(242,242,242,0.24); transform: translateY(-5px);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="rgba(242,242,242,0.8)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="width: 26px; height: 26px;"><circle cx="11" cy="11" r="6"></circle><path d="M20 20l-4.5-4.5"></path></svg>
+            <span style="font-size: 19px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.25; color: rgba(242,242,242,0.92);">SEO a GEO</span>
+          </div>
+          <div style="flex: 0 0 230px; height: 230px; padding: 30px 28px; border-radius: 24px; border: 1px solid rgba(242,242,242,0.09); background: linear-gradient(180deg, #131316, #0A0A0B); display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.4s, transform 0.5s cubic-bezier(0.2,0.7,0.2,1);" style-hover="border-color: rgba(242,242,242,0.24); transform: translateY(-5px);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="rgba(242,242,242,0.8)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="width: 26px; height: 26px;"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"></path><path d="M19 17l.9 2.1L22 20l-2.1.9L19 23"></path></svg>
+            <span style="font-size: 19px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.25; color: rgba(242,242,242,0.92);">Prémiové animácie</span>
+          </div>
+          <div style="flex: 0 0 230px; height: 230px; padding: 30px 28px; border-radius: 24px; border: 1px solid rgba(242,242,242,0.09); background: linear-gradient(180deg, #131316, #0A0A0B); display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.4s, transform 0.5s cubic-bezier(0.2,0.7,0.2,1);" style-hover="border-color: rgba(242,242,242,0.24); transform: translateY(-5px);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="rgba(242,242,242,0.8)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="width: 26px; height: 26px;"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path></svg>
+            <span style="font-size: 19px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.25; color: rgba(242,242,242,0.92);">Pixel integrácie</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 34px; margin-top: 46px; padding-top: 26px; border-top: 1px solid rgba(242,242,242,0.08); font-size: 13px; color: rgba(242,242,242,0.48);">
+        <span>V každej cene — dizajn na mieru</span>
+        <span>Mobilná verzia</span>
+        <span>Technické SEO</span>
+        <span>Rok záruky</span>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="05 Maska GRAND" style="position: relative; height: 88vh; min-height: 560px; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+    <div style="position: absolute; inset: 0; background: #000; display: flex; align-items: center; justify-content: center;">
+      <span style="font-size: clamp(110px, 26vw, 400px); font-weight: 600; line-height: 0.8; letter-spacing: -0.05em; background-image: url('uploads/stones_noir.png'); background-size: 130% auto; background-position: center 34%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;">GRAND</span>
+    </div>
+    <span style="position: absolute; bottom: 54px; left: 0; right: 0; text-align: center; font-size: 13px; letter-spacing: 0.06em; color: rgba(242,242,242,0.45);">Nie sme lacní. Sme presní.</span>
+  </section>
+
+  <section data-screen-label="06 Návrh zadarmo" id="navrh" style="position: relative; padding: 130px 56px 150px; overflow: hidden; border-top: 1px solid rgba(242,242,242,0.07);">
+    <div style="position: absolute; inset: 0; background-image: url('uploads/moss.webp'); background-size: cover; background-position: center 30%; opacity: 0.16;"></div>
+    <div style="position: absolute; inset: 0; background: radial-gradient(100% 70% at 50% 0%, rgba(0,0,0,0.3), #000 70%);"></div>
+
+    <div style="position: relative; z-index: 2; max-width: 1440px; margin: 0 auto;">
+      <div style="text-align: center; max-width: 940px; margin: 0 auto 72px;">
+        <span style="display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 100px; border: 1px solid var(--accent, #00d3f2); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent, #00d3f2);">
+          <em style="font-style: normal; width: 6px; height: 6px; border-radius: 50%; background: var(--accent, #00d3f2); animation: tgp-pulse 1.8s ease-in-out infinite;"></em>
+          Zadarmo · do 48 hodín
+        </span>
+        <h2 style="margin: 32px auto 22px; max-width: 20ch; font-size: clamp(32px, 4.6vw, 70px); font-weight: 300; line-height: 1.06; letter-spacing: -0.045em;">Najprv uvidíte svoj web. Potom sa rozhodnete.</h2>
+        <p style="margin: 0 auto; max-width: 52ch; font-size: 17px; line-height: 1.7; color: rgba(242,242,242,0.6);">Povedzte nám, čo potrebujete. Do dvoch dní vám pošleme odkaz na skutočnú úvodnú stránku, ktorú si môžete naklikať — nie obrázok, nie šablónu. Potom ju doladíme podľa vás.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: center;">
+        <div style="position: relative; border: 1px solid rgba(242,242,242,0.16); border-radius: 10px; overflow: hidden; background: #060606;">
+          <div style="display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-bottom: 1px solid rgba(242,242,242,0.1);">
+            <span style="display: flex; gap: 7px;">
+              <em style="width: 9px; height: 9px; border-radius: 50%; background: rgba(242,242,242,0.18);"></em>
+              <em style="width: 9px; height: 9px; border-radius: 50%; background: rgba(242,242,242,0.18);"></em>
+              <em style="width: 9px; height: 9px; border-radius: 50%; background: rgba(242,242,242,0.18);"></em>
+            </span>
+            <span style="flex: 1; display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 100px; background: rgba(242,242,242,0.05); font-size: 12px; color: rgba(242,242,242,0.55);">
+              <em style="font-style: normal; color: var(--accent, #00d3f2);">●</em> nahlad.thegrandpoints.com/vasa-firma
+            </span>
+            <span style="font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent, #00d3f2);">Live</span>
+          </div>
+
+          <div style="position: relative; min-height: 340px; padding: 30px 32px; display: flex; flex-direction: column; gap: 22px; overflow: hidden;">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span style="width: 84px; height: 9px; border-radius: 2px; background: rgba(242,242,242,0.5);"></span>
+              <span style="display: flex; gap: 16px;">
+                <em style="width: 40px; height: 6px; border-radius: 2px; background: rgba(242,242,242,0.2);"></em>
+                <em style="width: 40px; height: 6px; border-radius: 2px; background: rgba(242,242,242,0.2);"></em>
+                <em style="width: 40px; height: 6px; border-radius: 2px; background: rgba(242,242,242,0.2);"></em>
+                <em style="width: 54px; height: 18px; border-radius: 100px; background: rgba(242,242,242,0.16);"></em>
+              </span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 6px; animation: tgp-rise 6s ease-in-out infinite;">
+              <span style="width: 76%; height: 22px; border-radius: 3px; background: rgba(242,242,242,0.42);"></span>
+              <span style="width: 54%; height: 22px; border-radius: 3px; background: rgba(242,242,242,0.28);"></span>
+              <span style="width: 40%; height: 9px; border-radius: 3px; background: rgba(242,242,242,0.14); margin-top: 6px;"></span>
+              <span style="width: 120px; height: 30px; border-radius: 100px; background: var(--accent, #00d3f2); margin-top: 10px; opacity: 0.85;"></span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 8px;">
+              <span style="height: 58px; border-radius: 4px; background: rgba(242,242,242,0.07); border: 1px solid rgba(242,242,242,0.08);"></span>
+              <span style="height: 58px; border-radius: 4px; background: rgba(242,242,242,0.07); border: 1px solid rgba(242,242,242,0.08);"></span>
+              <span style="height: 58px; border-radius: 4px; background: rgba(242,242,242,0.07); border: 1px solid rgba(242,242,242,0.08);"></span>
+            </div>
+            <span style="position: absolute; left: 0; top: 0; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #F2F2F2; background: rgba(0,0,0,0.4); animation: tgp-cursor 6s cubic-bezier(0.5,0,0.2,1) infinite;"></span>
+          </div>
+        </div>
+
+        <div>
+          <div style="display: flex; align-items: baseline; gap: 20px; padding-bottom: 34px; border-bottom: 1px solid rgba(242,242,242,0.1);">
+            <span style="font-size: clamp(52px, 6vw, 92px); font-weight: 200; letter-spacing: -0.05em; line-height: 0.9;">0 €</span>
+            <span style="font-size: 13px; line-height: 1.5; color: rgba(242,242,242,0.5);">za návrh<br>a konzultáciu</span>
+          </div>
+          <div style="display: flex; flex-direction: column;">
+            <div style="display: grid; grid-template-columns: 34px 1fr auto; gap: 18px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid rgba(242,242,242,0.08);">
+              <span style="font-size: 11px; color: rgba(242,242,242,0.3);">01</span>
+              <span style="font-size: 16px; font-weight: 400;">Napíšete nám, čo potrebujete</span>
+              <span style="font-size: 12px; color: rgba(242,242,242,0.4);">5 minút</span>
+            </div>
+            <div style="display: grid; grid-template-columns: 34px 1fr auto; gap: 18px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid rgba(242,242,242,0.08);">
+              <span style="font-size: 11px; color: rgba(242,242,242,0.3);">02</span>
+              <span style="font-size: 16px; font-weight: 400;">Postavíme návrh a pošleme odkaz</span>
+              <span style="font-size: 12px; color: var(--accent, #00d3f2);">48 hodín</span>
+            </div>
+            <div style="display: grid; grid-template-columns: 34px 1fr auto; gap: 18px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid rgba(242,242,242,0.08);">
+              <span style="font-size: 11px; color: rgba(242,242,242,0.3);">03</span>
+              <span style="font-size: 16px; font-weight: 400;">Doladíme ho podľa vašich predstáv</span>
+              <span style="font-size: 12px; color: rgba(242,242,242,0.4);">nezáväzne</span>
+            </div>
+          </div>
+          <a href="#kontakt" style="display: inline-flex; margin-top: 40px; padding: 18px 34px; border-radius: 100px; background: #F2F2F2; color: #000; font-size: 15px; font-weight: 500;" style-hover="background: var(--accent, #00d3f2);">Chcem návrh zadarmo</a>
+          <p style="margin: 18px 0 0; font-size: 13px; color: rgba(242,242,242,0.4);">Bez zmluvy, bez zálohy. Ak vás návrh nepresvedčí, nič neplatíte.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="07 Rýchlosť" id="rychlost" style="position: relative; padding: 120px 56px 170px; border-top: 1px solid rgba(242,242,242,0.07);">
+    <div style="max-width: 1440px; margin: 0 auto;">
+      <div style="text-align: center; max-width: 900px; margin: 0 auto 80px;">
+        <span style="font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(242,242,242,0.45);">Rýchlosť</span>
+        <h2 style="margin: 28px auto 22px; max-width: 22ch; font-size: clamp(30px, 4vw, 62px); font-weight: 300; line-height: 1.1; letter-spacing: -0.04em;">Každá sekunda čakania vás stojí zákazníka</h2>
+        <p style="margin: 0 auto; max-width: 42ch; font-size: 17px; line-height: 1.65; color: rgba(242,242,242,0.55);">Náš web sa načíta za 0,4 sekundy. Weby konkurencie za 4,8.</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; align-items: center;">
+        <div style="width: min(1120px, 100%); border: 1px solid rgba(242,242,242,0.2); border-radius: 16px 16px 3px 3px; padding: 13px 13px 24px; background: linear-gradient(180deg, #0e0e0f, #050505);">
+          <div style="height: 20px; display: flex; align-items: center; justify-content: center;"><span style="width: 5px; height: 5px; border-radius: 50%; background: rgba(242,242,242,0.22);"></span></div>
+          <div style="position: relative; aspect-ratio: 16 / 9.4; background: #000; border: 1px solid rgba(242,242,242,0.12); border-radius: 2px; overflow: hidden; display: grid; grid-template-columns: 1fr 1px 1fr;">
+            <div style="position: relative; overflow: hidden;">
+              <div style="position: absolute; inset: 0; background-image: url('uploads/moss.webp'); background-size: cover; background-position: center; animation: tgp-load-ours 8s linear infinite;"></div>
+              <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.12) 42%, rgba(0,0,0,0.82) 100%);"></div>
+              <div style="position: absolute; inset: 0; background: rgba(4,4,5,0.74); display: flex; align-items: center; justify-content: center; animation: tgp-veil-ours 8s linear infinite;">
+                <em style="width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(242,242,242,0.14); border-top-color: rgba(242,242,242,0.7); animation: tgp-rotate 0.85s linear infinite;"></em>
+              </div>
+              <div style="position: relative; height: 100%; padding: 26px 30px 24px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+                  <span style="font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent, #00d3f2);">Náš web</span>
+                  <span style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(242,242,242,0.3);">Next.js</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 9px; animation: tgp-ui-ours 8s linear infinite;">
+                  <span style="width: 74%; height: 14px; border-radius: 3px; background: rgba(242,242,242,0.88);"></span>
+                  <span style="width: 46%; height: 14px; border-radius: 3px; background: rgba(242,242,242,0.42);"></span>
+                  <span style="width: 104px; height: 28px; border-radius: 100px; background: var(--accent, #00d3f2); margin-top: 10px; opacity: 0.9;"></span>
+                </div>
+                <div>
+                  <div style="display: flex; align-items: baseline; gap: 11px;">
+                    <span style="font-size: clamp(30px, 3.4vw, 52px); font-weight: 200; letter-spacing: -0.05em; line-height: 1; color: var(--accent, #00d3f2);">0,4 s</span>
+                    <span style="font-size: 12px; color: rgba(242,242,242,0.42);">do zobrazenia obsahu</span>
+                  </div>
+                  <div style="height: 2px; margin-top: 18px; background: rgba(242,242,242,0.12); overflow: hidden;"><div style="height: 100%; background: var(--accent, #00d3f2); animation: tgp-bar-ours 8s linear infinite;"></div></div>
+                </div>
+              </div>
+            </div>
+            <div style="background: rgba(242,242,242,0.14);"></div>
+            <div style="position: relative; overflow: hidden;">
+              <div style="position: absolute; inset: 0; background-image: url('uploads/moss.webp'); background-size: cover; background-position: center; animation: tgp-load-theirs 8s linear infinite;"></div>
+              <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.12) 42%, rgba(0,0,0,0.82) 100%);"></div>
+              <div style="position: absolute; inset: 0; background: rgba(4,4,5,0.74); display: flex; align-items: center; justify-content: center; animation: tgp-veil-theirs 8s linear infinite;">
+                <em style="width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(242,242,242,0.14); border-top-color: rgba(242,242,242,0.7); animation: tgp-rotate 0.85s linear infinite;"></em>
+              </div>
+              <div style="position: relative; height: 100%; padding: 26px 30px 24px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+                  <span style="font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(242,242,242,0.6);">Konkurencia</span>
+                  <span style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(242,242,242,0.3);">Šablóna + pluginy</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 9px; animation: tgp-ui-theirs 8s linear infinite;">
+                  <span style="width: 74%; height: 14px; border-radius: 3px; background: rgba(242,242,242,0.88);"></span>
+                  <span style="width: 46%; height: 14px; border-radius: 3px; background: rgba(242,242,242,0.42);"></span>
+                  <span style="width: 104px; height: 28px; border-radius: 100px; background: rgba(242,242,242,0.5); margin-top: 10px; opacity: 0.9;"></span>
+                </div>
+                <div>
+                  <div style="display: flex; align-items: baseline; gap: 11px;">
+                    <span style="font-size: clamp(30px, 3.4vw, 52px); font-weight: 200; letter-spacing: -0.05em; line-height: 1; color: rgba(242,242,242,0.55);">4,8 s</span>
+                    <span style="font-size: 12px; color: rgba(242,242,242,0.42);">do zobrazenia obsahu</span>
+                  </div>
+                  <div style="height: 2px; margin-top: 18px; background: rgba(242,242,242,0.12); overflow: hidden;"><div style="height: 100%; background: rgba(242,242,242,0.5); animation: tgp-bar-theirs 8s linear infinite;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="width: min(1260px, 110%); height: 13px; background: linear-gradient(180deg, #151515, #0a0a0a); border: 1px solid rgba(242,242,242,0.14); border-top: none; border-radius: 0 0 10px 10px; clip-path: polygon(1.5% 0, 98.5% 0, 100% 100%, 0 100%);"></div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin-top: 40px; font-size: 13px; color: rgba(242,242,242,0.45);">
+          <span>Rovnaká stránka, rovnaké pripojenie, rovnaký telefón.</span>
+          <span style="color: rgba(242,242,242,0.26);">·</span>
+          <span>Vpravo ste práve stratili štyri sekundy zo života zákazníka.</span>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; margin-top: 110px; padding-top: 40px; border-top: 1px solid rgba(242,242,242,0.1);">
+        <div>
+          <h3 style="margin: 0; font-size: clamp(20px, 1.9vw, 28px); font-weight: 400; letter-spacing: -0.03em;">Technické SEO</h3>
+          <p style="margin: 14px 0 0; max-width: 26ch; font-size: 15px; line-height: 1.6; color: rgba(242,242,242,0.5);">Google vás nájde skôr než konkurenciu.</p>
+        </div>
+        <div>
+          <h3 style="margin: 0; font-size: clamp(20px, 1.9vw, 28px); font-weight: 400; letter-spacing: -0.03em;">Viditeľní v AI</h3>
+          <p style="margin: 14px 0 0; max-width: 26ch; font-size: 15px; line-height: 1.6; color: rgba(242,242,242,0.5);">Pripravené na ChatGPT aj Perplexity.</p>
+        </div>
+        <div>
+          <h3 style="margin: 0; font-size: clamp(20px, 1.9vw, 28px); font-weight: 400; letter-spacing: -0.03em;">Cloudflare Protected</h3>
+          <p style="margin: 14px 0 0; max-width: 26ch; font-size: 15px; line-height: 1.6; color: rgba(242,242,242,0.5);">Chránené a dostupné nonstop.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section data-screen-label="08 Mobil" id="mobil" style="position: relative; padding: 0 56px 170px;">
+    <div style="max-width: 1440px; margin: 0 auto;">
+      <div style="max-width: 900px; margin: 0 0 90px;">
+        <span style="font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(242,242,242,0.45);">Mobil</span>
+        <h2 style="margin: 28px 0 0; max-width: 20ch; font-size: clamp(30px, 4vw, 62px); font-weight: 300; line-height: 1.08; letter-spacing: -0.04em;">Väčšina zákazníkov vás uvidí prvýkrát na telefóne</h2>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 100px; align-items: center;">
+        <div style="display: flex; justify-content: center;">
+          <div style="width: 300px; padding: 11px; border-radius: 46px; border: 1px solid rgba(242,242,242,0.22); background: linear-gradient(180deg, #101010, #040404); box-shadow: 0 40px 100px rgba(0,0,0,0.8);">
+            <div style="position: relative; height: 600px; border-radius: 36px; background: #000; border: 1px solid rgba(242,242,242,0.09); overflow: hidden;">
+              <div style="position: absolute; top: 0; left: 0; right: 0; height: 260px; background-image: url('uploads/terrain.webp'); background-size: cover; background-position: center 60%; opacity: 0.55;"></div>
+              <div style="position: absolute; top: 0; left: 0; right: 0; height: 260px; background: linear-gradient(180deg, rgba(0,0,0,0.55), #000 94%);"></div>
+              <span style="position: absolute; top: 15px; left: 50%; transform: translateX(-50%); width: 88px; height: 24px; border-radius: 100px; background: #050505; border: 1px solid rgba(242,242,242,0.08); z-index: 3;"></span>
+              <div style="position: relative; z-index: 2; padding: 56px 20px 24px; display: flex; flex-direction: column;">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                  <span style="width: 58px; height: 8px; border-radius: 3px; background: rgba(242,242,242,0.5);"></span>
+                  <span style="display: flex; flex-direction: column; gap: 5px; align-items: flex-end;">
+                    <em style="width: 20px; height: 2px; background: rgba(242,242,242,0.4);"></em>
+                    <em style="width: 20px; height: 2px; background: rgba(242,242,242,0.4);"></em>
+                  </span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 9px; margin-top: 78px;">
+                  <span style="width: 90%; height: 19px; border-radius: 3px; background: rgba(242,242,242,0.88);"></span>
+                  <span style="width: 62%; height: 19px; border-radius: 3px; background: rgba(242,242,242,0.4);"></span>
+                  <span style="width: 78%; height: 8px; border-radius: 3px; background: rgba(242,242,242,0.16); margin-top: 6px;"></span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 20px;">
+                  <span style="height: 48px; border-radius: 100px; background: var(--accent, #00d3f2); opacity: 0.9;"></span>
+                  <span style="height: 48px; border-radius: 100px; border: 1px solid rgba(242,242,242,0.18);"></span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 28px;">
+                  <span style="height: 96px; border-radius: 12px; background: rgba(242,242,242,0.05); border: 1px solid rgba(242,242,242,0.07);"></span>
+                  <span style="height: 96px; border-radius: 12px; background: rgba(242,242,242,0.05); border: 1px solid rgba(242,242,242,0.07);"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column;">
+          <div style="padding: 40px 0; border-top: 1px solid rgba(242,242,242,0.1);">
+            <h3 style="margin: 0; max-width: 20ch; font-size: clamp(24px, 2.6vw, 40px); font-weight: 300; letter-spacing: -0.035em; line-height: 1.1;">Mobil kreslíme ako prvý</h3>
+            <p style="margin: 16px 0 0; max-width: 40ch; font-size: 16px; line-height: 1.65; color: rgba(242,242,242,0.5);">Nie ako povinnú prílohu na konci projektu.</p>
+          </div>
+          <div style="padding: 40px 0; border-top: 1px solid rgba(242,242,242,0.1);">
+            <h3 style="margin: 0; max-width: 20ch; font-size: clamp(24px, 2.6vw, 40px); font-weight: 300; letter-spacing: -0.035em; line-height: 1.1;">Palcom sa dá stlačiť všetko</h3>
+            <p style="margin: 16px 0 0; max-width: 40ch; font-size: 16px; line-height: 1.65; color: rgba(242,242,242,0.5);">Žiadne približovanie, žiadny posun do strany.</p>
+          </div>
+          <div style="padding: 40px 0; border-top: 1px solid rgba(242,242,242,0.1);">
+            <h3 style="margin: 0; max-width: 20ch; font-size: clamp(24px, 2.6vw, 40px); font-weight: 300; letter-spacing: -0.035em; line-height: 1.1;">Rovnako rýchle ako na počítači</h3>
+            <p style="margin: 16px 0 0; max-width: 40ch; font-size: 16px; line-height: 1.65; color: rgba(242,242,242,0.5);">Aj na dátach v aute, aj na starom telefóne.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="09 Ostatné služby" id="sluzby" style="position: relative; padding: 0 56px 170px;">
+    <div style="max-width: 1440px; margin: 0 auto;">
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: 56px; padding-bottom: 28px; border-bottom: 1px solid rgba(242,242,242,0.1);">
+        <h2 style="margin: 0; max-width: 22ch; font-size: clamp(26px, 2.8vw, 44px); font-weight: 300; line-height: 1.12; letter-spacing: -0.035em;">A keď web stojí, postaráme sa aj o zvyšok</h2>
+        <span style="font-size: 12px; color: rgba(242,242,242,0.42); max-width: 26ch; text-align: right;">Jeden tím namiesto piatich dodávateľov.</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;">
+        <sc-for list="{{ others }}" as="o" hint-placeholder-count="6">
+          <a href="{{ o.href }}" style="display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 270px; padding: 38px 34px; border: 1px solid rgba(242,242,242,0.09); border-radius: 24px; background: linear-gradient(180deg, #121214 0%, #0A0A0B 100%); transition: transform 0.5s cubic-bezier(0.2,0.7,0.2,1), border-color 0.5s;" style-hover="transform: translateY(-6px); border-color: rgba(242,242,242,0.22);">
+            <div>
+              <h3 style="margin: 0 0 12px; font-size: 20px; font-weight: 400; letter-spacing: -0.02em;">{{ o.name }}</h3>
+              <p style="margin: 0; font-size: 14px; line-height: 1.65; color: rgba(242,242,242,0.52);">{{ o.desc }}</p>
+            </div>
+            <div>
+              <div style="display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 22px;">
+                <sc-for list="{{ o.chips }}" as="c" hint-placeholder-count="3">
+                  <span style="padding: 7px 13px; border-radius: 100px; background: rgba(242,242,242,0.05); font-size: 11px; color: rgba(242,242,242,0.6);">{{ c.label }}</span>
+                </sc-for>
+              </div>
+              <span style="font-size: 13px; color: rgba(242,242,242,0.75);">Detail služby →</span>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="10 Proces" id="proces" style="position: relative; padding: 0 56px 170px;">
+    <div style="max-width: 1440px; margin: 0 auto;">
+      <h2 style="margin: 0 0 72px; font-size: clamp(28px, 3vw, 46px); font-weight: 300; letter-spacing: -0.035em;">Ako to prebieha</h2>
+      <div style="position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px;">
+        <div style="position: absolute; top: 5px; left: 0; right: 0; height: 1px; background: rgba(242,242,242,0.12);"></div>
+        <div style="position: absolute; top: 5px; left: 0; width: 20%; height: 1px; background: var(--accent, #00d3f2);"></div>
+        <div>
+          <span style="display: block; width: 11px; height: 11px; border-radius: 50%; background: var(--accent, #00d3f2); position: relative; z-index: 2;"></span>
+          <h3 style="margin: 32px 0 10px; font-size: 17px; font-weight: 400; letter-spacing: -0.01em;">Rozhovor</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.6; color: rgba(242,242,242,0.5);">Zistíme, komu predávate a prečo si vyberú vás.</p>
+        </div>
+        <div>
+          <span style="display: block; width: 11px; height: 11px; border-radius: 50%; background: rgba(242,242,242,0.25); position: relative; z-index: 2;"></span>
+          <h3 style="margin: 32px 0 10px; font-size: 17px; font-weight: 400; letter-spacing: -0.01em;">Návrh a texty</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.6; color: rgba(242,242,242,0.5);">Štruktúra stránok a obsah — ešte pred prvým pixelom.</p>
+        </div>
+        <div>
+          <span style="display: block; width: 11px; height: 11px; border-radius: 50%; background: rgba(242,242,242,0.25); position: relative; z-index: 2;"></span>
+          <h3 style="margin: 32px 0 10px; font-size: 17px; font-weight: 400; letter-spacing: -0.01em;">Dizajn</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.6; color: rgba(242,242,242,0.5);">Kreslíme od nuly. Dve kolá pripomienok, mobil vrátane.</p>
+        </div>
+        <div>
+          <span style="display: block; width: 11px; height: 11px; border-radius: 50%; background: rgba(242,242,242,0.25); position: relative; z-index: 2;"></span>
+          <h3 style="margin: 32px 0 10px; font-size: 17px; font-weight: 400; letter-spacing: -0.01em;">Vývoj</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.6; color: rgba(242,242,242,0.5);">Ručne písaný kód. Obsah si potom meníte sami.</p>
+        </div>
+        <div>
+          <span style="display: block; width: 11px; height: 11px; border-radius: 50%; background: rgba(242,242,242,0.25); position: relative; z-index: 2;"></span>
+          <h3 style="margin: 32px 0 10px; font-size: 17px; font-weight: 400; letter-spacing: -0.01em;">Spustenie a rast</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.6; color: rgba(242,242,242,0.5);">Meriame, ladíme, staráme sa. SEO aj kampane.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="11 Nová firma" style="position: relative; padding: 0 56px 170px;">
+    <div style="max-width: 1440px; margin: 0 auto; position: relative; border: 1px solid rgba(242,242,242,0.12); border-radius: 4px; overflow: hidden; padding: 90px 64px;">
+      <div style="position: absolute; inset: 0; background-image: url('uploads/stones_noir.png'); background-size: cover; background-position: center 55%; opacity: 0.3; transform: scaleY(-1);"></div>
+      <div style="position: absolute; inset: 0; background: linear-gradient(95deg, #000 32%, rgba(0,0,0,0.45));"></div>
+      <div style="position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center;">
+        <div>
+          <span style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent, #00d3f2);">Začínate od nuly</span>
+          <h2 style="margin: 24px 0 18px; max-width: 18ch; font-size: clamp(28px, 3.2vw, 50px); font-weight: 300; line-height: 1.08; letter-spacing: -0.04em;">Celá značka na jeden podpis</h2>
+          <p style="margin: 0 0 34px; max-width: 40ch; font-size: 16px; line-height: 1.7; color: rgba(242,242,242,0.58);">Meno, logo, web aj sociálne siete navrhneme ako jeden celok a spustíme naraz.</p>
+          <a href="#kontakt" style="display: inline-flex; padding: 15px 30px; border-radius: 100px; background: #F2F2F2; color: #000; font-size: 14px; font-weight: 500;" style-hover="background: var(--accent, #00d3f2);">Chcem cenovú ponuku</a>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;">
+          <span style="padding: 20px 22px; border-radius: 3px; background: rgba(242,242,242,0.045); border: 1px solid rgba(242,242,242,0.09); font-size: 14px; color: rgba(242,242,242,0.75);">Naming</span>
+          <span style="padding: 20px 22px; border-radius: 3px; background: rgba(242,242,242,0.045); border: 1px solid rgba(242,242,242,0.09); font-size: 14px; color: rgba(242,242,242,0.75);">Logo a vizuál</span>
+          <span style="padding: 20px 22px; border-radius: 3px; background: rgba(242,242,242,0.045); border: 1px solid rgba(242,242,242,0.09); font-size: 14px; color: rgba(242,242,242,0.75);">Web alebo e-shop</span>
+          <span style="padding: 20px 22px; border-radius: 3px; background: rgba(242,242,242,0.045); border: 1px solid rgba(242,242,242,0.09); font-size: 14px; color: rgba(242,242,242,0.75);">Tlačoviny</span>
+          <span style="padding: 20px 22px; border-radius: 3px; background: rgba(242,242,242,0.045); border: 1px solid rgba(242,242,242,0.09); font-size: 14px; color: rgba(242,242,242,0.75);">Sociálne siete</span>
+          <span style="padding: 20px 22px; border-radius: 3px; background: rgba(242,242,242,0.045); border: 1px solid rgba(242,242,242,0.09); font-size: 14px; color: rgba(242,242,242,0.75);">Manuál značky</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="12 Záruka" style="position: relative; padding: 0 56px 160px;">
+    <div style="max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; padding-top: 56px; border-top: 1px solid rgba(242,242,242,0.1);">
+      <div><h3 style="margin: 0 0 12px; font-size: 18px; font-weight: 400;">Rok záruky na kód</h3><p style="margin: 0; font-size: 15px; line-height: 1.65; color: rgba(242,242,242,0.52);">Naša chyba, naša oprava. Bezplatne.</p></div>
+      <div><h3 style="margin: 0 0 12px; font-size: 18px; font-weight: 400;">Odpoveď do 24 hodín</h3><p style="margin: 0; font-size: 15px; line-height: 1.65; color: rgba(242,242,242,0.52);">Píšete človeku, ktorý web staval — nie tiketu.</p></div>
+      <div><h3 style="margin: 0 0 12px; font-size: 18px; font-weight: 400;">Web patrí vám</h3><p style="margin: 0; font-size: 15px; line-height: 1.65; color: rgba(242,242,242,0.52);">Doména, kód aj obsah. Bez povinných poplatkov.</p></div>
+    </div>
+  </section>
+
+  <section data-screen-label="13 FAQ" style="position: relative; padding: 0 56px 170px;">
+    <div style="max-width: 1000px; margin: 0 auto;">
+      <h2 style="margin: 0 0 56px; text-align: center; font-size: clamp(28px, 3vw, 46px); font-weight: 300; letter-spacing: -0.035em;">Časté otázky</h2>
+      <sc-for list="{{ faq }}" as="item" hint-placeholder-count="5">
+        <div onClick="{{ item.toggle }}" style="border-top: 1px solid rgba(242,242,242,0.1); padding: 28px 0; cursor: pointer;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 32px;">
+            <h3 style="margin: 0; font-size: 18px; font-weight: 400; letter-spacing: -0.015em; color: rgba(242,242,242,0.92);">{{ item.q }}</h3>
+            <span style="font-size: 22px; font-weight: 200; color: rgba(242,242,242,0.4);">{{ item.sign }}</span>
+          </div>
+          <sc-if value="{{ item.open }}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 16px 0 0; max-width: 68ch; font-size: 15px; line-height: 1.75; color: rgba(242,242,242,0.55);">{{ item.a }}</p>
+          </sc-if>
+        </div>
+      </sc-for>
+      <div style="border-top: 1px solid rgba(242,242,242,0.1);"></div>
+    </div>
+  </section>
+
+  <section data-screen-label="14 Kontakt" id="kontakt" style="position: relative; padding: 160px 56px 60px; overflow: hidden;">
+    <div style="position: absolute; inset: 0; background-image: url('uploads/terrain.webp'); background-size: cover; background-position: center 25%; opacity: 0.4;"></div>
+    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, #000 2%, rgba(0,0,0,0.4) 45%, rgba(0,0,0,0.92));"></div>
+    <div style="position: relative; z-index: 2; max-width: 1440px; margin: 0 auto; text-align: center;">
+      <h2 style="margin: 0 auto; max-width: 16ch; font-size: clamp(40px, 6vw, 96px); font-weight: 300; line-height: 1.02; letter-spacing: -0.045em;">Poďme sa porozprávať</h2>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 46px;">
+        <a href="tel:+421000000000" style="padding: 18px 34px; border-radius: 100px; background: #F2F2F2; color: #000; font-size: 15px; font-weight: 500;" style-hover="background: var(--accent, #00d3f2);">+421 000 000 000</a>
+        <a href="mailto:ahoj@thegrandpoints.com" style="padding: 18px 34px; border-radius: 100px; border: 1px solid rgba(242,242,242,0.2); font-size: 15px; font-weight: 300;" style-hover="border-color: #F2F2F2;">ahoj@thegrandpoints.com</a>
+      </div>
+      <p style="margin: 26px 0 0; font-size: 14px; color: rgba(242,242,242,0.45);">Ozveme sa do 24 hodín. Aj v piatok večer.</p>
+
+      <footer style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin-top: 150px; padding-top: 28px; border-top: 1px solid rgba(242,242,242,0.1); font-size: 12px; color: rgba(242,242,242,0.4);">
+        <span>© 2026 TheGrandPoints s.r.o.</span>
+        <div style="display: flex; gap: 28px;"><a href="#sluzby">Služby</a><a href="#proces">Proces</a><a href="#kontakt">Kontakt</a></div>
+        <span>Instagram · LinkedIn · Behance</span>
+      </footer>
+    </div>
+  </section>
+
+  <sc-if value="{{ showNotes }}" hint-placeholder-val="{{ true }}">
+    <section data-screen-label="15 Animačný scenár" style="position: relative; padding: 110px 56px 130px; background: #050505; border-top: 1px solid rgba(0,211,242,0.25);">
+      <div style="max-width: 1000px; margin: 0 auto;">
+        <span style="font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent, #00d3f2);">Príloha — nie je súčasť stránky</span>
+        <h2 style="margin: 22px 0 48px; font-size: clamp(26px, 2.8vw, 40px); font-weight: 300; letter-spacing: -0.035em;">Animačný scenár (GSAP)</h2>
+        <sc-for list="{{ notes }}" as="n" hint-placeholder-count="8">
+          <div style="display: grid; grid-template-columns: 150px 1fr; gap: 32px; padding: 24px 0; border-top: 1px solid rgba(242,242,242,0.08);">
+            <span style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(0,211,242,0.85);">{{ n.title }}</span>
+            <p style="margin: 0; font-size: 14px; line-height: 1.75; color: rgba(242,242,242,0.6);">{{ n.body }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#00d3f2&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#00d3f2&quot;,&quot;#C8B48C&quot;,&quot;#F2F2F2&quot;,&quot;#7A6CF5&quot;],&quot;section&quot;:&quot;Vzhľad&quot;},&quot;showNotes&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Vzhľad&quot;}}">
+class Component extends DCLogic {
+  state = { open: 0, svc: 0 };
+
+  componentDidMount() { this.syncAccent(); }
+  componentDidUpdate() { this.syncAccent(); }
+  syncAccent() {
+    document.documentElement.style.setProperty('--accent', this.props.accent || '#00d3f2');
+  }
+
+  renderVals() {
+    const otherData = [
+      ['SEO a GEO', 'Aby vás našli ľudia v Google aj zákazníci, ktorí sa dnes pýtajú AI.', ['SEO audit', 'GEO — AI SEO', 'Lokálne SEO'], '/sk/seo'],
+      ['Marketing a PPC', 'Kampane, ktoré vedia, koľko stojí jeden zákazník.', ['Google Ads', 'Meta Ads', 'Reporty'], '/sk/marketing'],
+      ['Sociálne siete', 'Správa profilov a obsah, ktorý nevyzerá ako výplň.', ['Stratégia', 'Grafika', 'Komunita'], '/sk/socialne-siete'],
+      ['Grafický dizajn', 'Tlač, bannery, prezentácie, obaly — jeden vizuálny jazyk.', ['Tlačoviny', 'Bannery', 'Prezentácie'], '/sk/graficky-dizajn'],
+      ['Rebranding', 'Nové meno, logo a pravidlá. Od stratégie po manuál značky.', ['Naming', 'Logo', 'Manuál značky'], '/sk/rebranding'],
+      ['Správa a rast', 'Web nezostane stáť. Meriame, dopĺňame, zlepšujeme.', ['Údržba', 'Obsah', 'A/B testy'], '/sk/sprava-webu']
+    ];
+
+    const faqData = [
+      ['Ako to, že je návrh zadarmo?', 'Pretože si veríme. Postavíme vám skutočnú úvodnú stránku a pošleme odkaz — kliknite si, ukážte kolegom, pýtajte sa. Ak vás nepresvedčí, rozlúčime sa a nič neplatíte. Ak áno, dokončíme celý web.'],
+      ['Koľko stojí web?', 'Jednoduchá prezentácia začína okolo 1 200 €, väčší firemný web sa pohybuje medzi 3 000 a 8 000 €, e-shopy a systémy vyššie. Presnú sumu poviem po rozhovore.'],
+      ['Ako dlho to trvá?', 'Menší web tri až štyri týždne, väčší projekt dva až tri mesiace. Termín dostanete písomne na začiatku.'],
+      ['Budem si vedieť meniť obsah sám?', 'Áno. Dostanete jednoduchý editor na texty, fotky aj články. Naučíme vás to na jednom hovore.'],
+      ['Prečo nie WordPress?', 'WordPress vie všetko, ale platíte za to pomalosťou, aktualizáciami a bezpečnostnými dierami. My používame novšiu technológiu, na ktorej bežia aj svetové značky.'],
+      ['Upravíte aj môj existujúci web?', 'Ak je postavený rozumne, áno. Ak je to šablóna zlepená z pluginov, povieme na rovinu, že sa to neoplatí.']
+    ];
+
+    const notesData = [
+      ['01 Hero', 'Pozadie = tvoje video / React-Bits vrstva (tu zastupuje textúra). H1 SplitText po slovách, y 110% → 0, stagger 0.08, expo.out, delay 0.3. Nav a CTA fade až po dobehnutí. Pri scrolle hero parallaxne odchádza (yPercent 18, textúra 30).'],
+      ['02 Klienti', 'Nekonečný marquee, 46 s lineárne, pauza pri hover. Maska po stranách rieši vstup a výstup log.'],
+      ['03 Statement', 'Nadpis SplitText po riadkoch s maskou (clip inset 0 0 100% 0 → 0), stagger 0.12. Slovo „najlepšie" prichádza o 0.4 s neskôr a rozsvieti sa do accentu. Čísla: counter 0 → hodnota, 1.6 s, power3.out, stagger 0.15.'],
+      ['05 Maska GRAND', 'ScrollTrigger pin, scrub 1, end „+=140%". Tvoja SVG maska z Illustratoru: čierna vrstva s vyrezaným GRAND, scale 26 → 1 — slovo padá na diváka a odkrýva sekciu za sebou. Tu simulované cez background-clip: text.'],
+      ['04 Webstránky', "Nadpis SplitText. Tri karty batch-in, y 40 → 0, stagger 0.09. Hover: karta sa zdvihne o 8 px a mockup vnútri sa posunie o 6 px nahor (parallax vrstva). Zoznam Rail „A vieme zapojiť čokoľvek“ sa hýbe so scrollom (x -80 → 0) a dá sa ťahať."],
+      ['07 Rýchlosť — pin', "Sem príde 3D MacBook. Scroll: model priletí zdola, veko 0 → 105°, kamera dolieha na obrazovku až do full-bleed, potom sa odzoomuje. V momente dozoomovania sa test spustí naraz na oboch poloviciach: obe sú šedé + blur + spinner, naša sa po 0,4 s rozsvieti do farby a obsah nabehne, ich zostane zaseknutá do 4,8 s. Čísla dopočítava counter v reálnom čase. V produkcii sa prehrá RAZ pri vstupe do sekcie a potom sa zjaví nenápadné „Prehrať znova ↻\" — loop v mockupe (8 s cyklus) je len na ukážku."],
+      ['08 Mobil — pin', 'Telefón je pinnutý vľavo (v produkcii 3D model). Tri tvrdenia vpravo sa odkrývajú po jednom: text y 28 → 0, aktívne 100 %, ostatné 35 %. Pri každom telefón prepne obsah na obrazovke a jemne sa dotočí (rotateY 10 → 0).'],
+      ['06 Návrh zadarmo', 'Najsilnejší moment stránky — zaslúži si pin. Prehliadač priletí (y 60 → 0, rotateX 8 → 0), URL riadok sa „dopíše" (SplitText po znakoch), potom sa obsah vnútra postaví po vrstvách: logo, nadpis, tlačidlo, karty (stagger 0.08). Kurzor je gsap MotionPath po ceste nav → tlačidlo → karta, pri kliku scale 0.85 a ripple. Cyklus 6 s, opakuje sa. Číslo 0 € counterom zo 1 200 → 0.'],
+      ['08 Ostatné služby', 'Karty batch-in po troch, y 30 → 0, stagger 0.06. Hover: border zosvetlí, „Detail služby →" posunie strelku o 6 px.'],
+      ['09 Proces', 'Linka rastie so scrollom (scaleX 0 → 1, transform-origin left, scrub). Bodky sa rozsvietia do accentu, keď ich linka dosiahne; text každého kroku fade + y 20 → 0.'],
+      ['10 Nová firma', 'Textúra vnútri rámu parallax yPercent -10. Šesť položiek zoznamu batch-in, stagger 0.06.'],
+      ['12 FAQ', 'Otvorenie: výška auto cez gsap.to({height}), 0.45 s, power2.out; znamienko + rotuje na −.'],
+      ['13 Kontakt', 'Textúra sa dvíha (yPercent -20), takže sa vizuálne vraciame tam, kde hero začal. Nadpis SplitText po slovách, tlačidlá fade + scale 0.96 → 1.']
+    ];
+
+    return {
+      showNotes: this.props.showNotes ?? true,
+      others: otherData.map(o => ({
+        name: o[0], desc: o[1], href: o[3],
+        chips: o[2].map(l => ({ label: l }))
+      })),
+      faq: faqData.map((d, i) => ({
+        q: d[0], a: d[1],
+        open: this.state.open === i,
+        sign: this.state.open === i ? '\u2212' : '+',
+        toggle: () => this.setState(s => ({ open: s.open === i ? -1 : i }))
+      })),
+      notes: notesData.map(n => ({ title: n[0], body: n[1] }))
+    };
+  }
+}
+</script>
+</body>
+</html>
